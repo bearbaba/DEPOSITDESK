@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEPOSITDESK — Consensus Rental-Deposit Adjudication</title>
+<style>
+  :root { --bg:#0d1426; --panel:#16203a; --fg:#e8eefc; --muted:#9fb2d8; --acc:#8cc8ff; --gold:#ffdc78; --green:#96f0aa; --red:#ff9d9d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:32px 20px 8px; max-width:980px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:30px; }
+  .sub { color:var(--acc); font-size:17px; margin:0 0 4px; }
+  .note { color:var(--muted); font-size:14px; }
+  main { max-width:980px; margin:0 auto; padding:16px 20px 48px; }
+  section { background:var(--panel); border:1px solid #26355c; border-radius:14px; padding:20px; margin:18px 0; }
+  h2 { margin:0 0 12px; font-size:20px; color:var(--gold); }
+  h3 { margin:18px 0 8px; font-size:16px; color:var(--acc); }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  input, textarea, select { width:100%; background:#0a1020; color:var(--fg); border:1px solid #2c3d68; border-radius:8px; padding:9px 11px; font-size:14px; }
+  textarea { min-height:74px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .row{grid-template-columns:1fr;} }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #26355c; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .just { color:var(--green); font-weight:700; }
+  .unjust { color:var(--red); font-weight:700; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size:12.5px; word-break:break-all; }
+  a { color:var(--acc); }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; background:#1e2c50; border:1px solid #33508f; font-size:12.5px; }
+  .quote { color:var(--muted); font-style:italic; }
+  .txlist li { margin:6px 0; }
+  footer { max-width:980px; margin:0 auto; padding:0 20px 36px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DEPOSITDESK</h1>
+  <p class="sub">Consensus rental-deposit adjudication with a one-time release gate</p>
+  <p class="note">Live GenLayer Studionet demo. Validators judge each deduction item against the lease rubric; the gate releases the deposit exactly once against the verdict digest. This page renders the real on-chain demo record — every transaction links to the Studio Explorer.</p>
+  <p class="note" id="contracts"></p>
+</header>
+<main>
+  <section id="filing">
+    <h2>Case filing (demo view)</h2>
+    <p class="note">The form below mirrors <span class="mono">open_case</span> + <span class="mono">submit_evidence</span> on DepositTribunal, prefilled with the live Case A record. It is a read-only demonstration: submitting here sends nothing.</p>
+    <div class="row">
+      <div><label>Case ID</label><input id="f-case" readonly></div>
+      <div><label>Deposit (GEN)</label><input id="f-deposit" readonly></div>
+    </div>
+    <div class="row">
+      <div><label>Landlord</label><input id="f-landlord" readonly></div>
+      <div><label>Tenant</label><input id="f-tenant" readonly></div>
+    </div>
+    <label>Lease deduction rubric (sealed by snapshot hash)</label>
+    <textarea id="f-rubric" readonly></textarea>
+    <label>Move-in handover brief</label>
+    <textarea id="f-handover" readonly></textarea>
+    <label>Landlord evidence brief (untrusted data)</label>
+    <textarea id="f-landlord-ev" readonly></textarea>
+    <label>Tenant evidence brief (untrusted data)</label>
+    <textarea id="f-tenant-ev" readonly></textarea>
+    <p class="note">Snapshot hash: <span class="mono" id="f-snapshot"></span></p>
+  </section>
+
+  <section id="verdicts">
+    <h2>Per-item verdicts</h2>
+    <div id="verdict-blocks">Loading on-chain record…</div>
+  </section>
+
+  <section id="release">
+    <h2>Release status</h2>
+    <div id="release-blocks">Loading…</div>
+  </section>
+
+  <section id="txs">
+    <h2>Transaction trail</h2>
+    <ul class="txlist" id="tx-list"></ul>
+  </section>
+</main>
+<footer>
+  Testnet demonstration only; not audited. Evidence briefs are public on-chain summaries. Full evidence: <a href="E2E_EVIDENCE.md">docs/E2E_EVIDENCE.md</a> · Repository: <a href="https://github.com/bearbaba/DEPOSITDESK">github.com/bearbaba/DEPOSITDESK</a>
+</footer>
+<script>
+const EXPLORER = "https://explorer-studio.genlayer.com";
+const gen = wei => (Number(BigInt(wei)) / 1e18).toFixed(4).replace(/0+$/,"").replace(/\.$/,"") + " GEN";
+const txLink = h => `<a href="${EXPLORER}/tx/${h}" target="_blank" rel="noopener">${h}</a>`;
+const addrLink = a => `<a href="${EXPLORER}/address/${a}" target="_blank" rel="noopener">${a}</a>`;
+
+fetch("data.json").then(r => r.json()).then(d => {
+  document.getElementById("contracts").innerHTML =
+    `DepositTribunal: <span class="mono">${addrLink(d.tribunal)}</span><br>DepositGate: <span class="mono">${addrLink(d.gate)}</span>`;
+  const a = d.cases[0];
+  document.getElementById("f-case").value = a.case_id;
+  document.getElementById("f-deposit").value = gen(a.deposit_wei);
+  document.getElementById("f-landlord").value = a.landlord;
+  document.getElementById("f-tenant").value = a.tenant;
+  document.getElementById("f-rubric").value = a.lease_rubric;
+  document.getElementById("f-handover").value = a.handover_brief;
+  document.getElementById("f-landlord-ev").value = a.landlord_evidence;
+  document.getElementById("f-tenant-ev").value = a.tenant_evidence;
+  document.getElementById("f-snapshot").textContent = a.snapshot_sha256;
+
+  document.getElementById("verdict-blocks").innerHTML = d.cases.map(c => `
+    <h3>${c.case_id} — deposit ${gen(c.deposit_wei)}</h3>
+    <table><thead><tr><th>Item</th><th>Amount</th><th>Verdict</th><th>Grounding</th></tr></thead>
+    <tbody>${c.verdict.items.map(i => `
+      <tr><td>${i.label}</td><td>${gen(i.amount_wei)}</td>
+      <td class="${i.outcome === "JUSTIFIED" ? "just" : "unjust"}">${i.outcome}</td>
+      <td><span class="quote">“${i.quote}”</span><br><span class="note">Rubric: “${i.clause}”</span><br>${i.reason}</td></tr>`).join("")}
+    </tbody></table>
+    <p>Total justified deduction: <strong>${gen(c.verdict.total_deduction_wei)}</strong> · Tenant refund: <strong>${gen(c.verdict.tenant_refund_wei)}</strong></p>
+    <p class="note">Verdict digest: <span class="mono">${c.verdict.verdict_digest}</span></p>`).join("");
+
+  document.getElementById("release-blocks").innerHTML = d.cases.map(c => `
+    <h3>${c.case_id} <span class="pill">${c.escrow.status}</span></h3>
+    <table><tbody>
+      <tr><th>Deposit held</th><td>${gen(c.escrow.held)}</td></tr>
+      <tr><th>Paid to tenant</th><td>${gen(c.escrow.tenant_paid)}</td></tr>
+      <tr><th>Paid to landlord</th><td>${gen(c.escrow.landlord_paid)}</td></tr>
+      <tr><th>Conservation</th><td>${c.escrow.conserved ? "tenant + landlord + held = deposit ✓" : "VIOLATED"}</td></tr>
+    </tbody></table>`).join("");
+
+  document.getElementById("tx-list").innerHTML = d.transactions.map(t =>
+    `<li>${t.label} — <span class="mono">${txLink(t.hash)}</span> <span class="pill">${t.result}</span></li>`).join("");
+}).catch(e => {
+  document.getElementById("verdict-blocks").textContent = "Could not load data.json: " + e;
+});
+</script>
+</body>
+</html>

@@ -132,7 +132,8 @@ def main() -> int:
         return out
 
     def balance(addr):
-        bal = client.get_balance(addr)
+        from eth_utils import to_checksum_address
+        bal = client.get_balance(to_checksum_address(addr))
         note(f"balance {addr} -> {bal}")
         return int(bal)
 

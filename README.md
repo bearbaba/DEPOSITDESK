@@ -6,8 +6,8 @@ Rental-deposit disputes are subjective: was that wall damage, or normal wear? Do
 
 ## Live on Studionet
 
-- DepositTribunal: `TRIBUNAL_ADDRESS` — https://explorer-studio.genlayer.com/address/TRIBUNAL_ADDRESS
-- DepositGate: `GATE_ADDRESS` — https://explorer-studio.genlayer.com/address/GATE_ADDRESS
+- DepositTribunal: `0x61c56e72587512141b23068c638b76A249929369` — https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369
+- DepositGate: `0x461C366A47e84a9625D5360b44783db6b0718fCc` — https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc
 - Web app: https://bearbaba.github.io/DEPOSITDESK/
 - Full transaction table: [docs/E2E_EVIDENCE.md](docs/E2E_EVIDENCE.md)
 - Raw demo transcript: [tests/studionet-demo-transcript.txt](tests/studionet-demo-transcript.txt)
