@@ -8,7 +8,7 @@ Rental-deposit disputes are subjective: was that wall damage, or normal wear? Do
 
 - DepositTribunal: `0x61c56e72587512141b23068c638b76A249929369` — https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369
 - DepositGate: `0x461C366A47e84a9625D5360b44783db6b0718fCc` — https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc
-- Web app: https://bearbaba.github.io/DEPOSITDESK/
+- Web app: https://bearbaba.github.io/DEPOSITDESK/ — a product workspace with five screens: Overview (guided workflow + pinned contracts with a live read check), New deposit case (interactive builder that previews the on-chain snapshot hash, generates the exact contract-call payloads and a downloadable case JSON, and looks up live cases by ID), Evidence & verdicts (filing view + per-item verdicts with verbatim quotes and clauses), Release (escrow split, conservation check, rejected abuse attempts), and Audit trail (all 21 transactions, filterable). Case/verdict/escrow state is read live from the contracts via `gen_call` when the Studionet RPC answers; otherwise the bundled demo snapshot (`docs/data.json`) is shown and labelled. The page never signs or sends transactions — writes happen in GenLayer Studio.
 - Full transaction table: [docs/E2E_EVIDENCE.md](docs/E2E_EVIDENCE.md)
 - Raw demo transcript: [tests/studionet-demo-transcript.txt](tests/studionet-demo-transcript.txt)
 
