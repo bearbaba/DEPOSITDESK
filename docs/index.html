@@ -4,129 +4,746 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEPOSITDESK — Consensus Rental-Deposit Adjudication</title>
+<meta name="description" content="Validators judge every rental-deposit deduction against the sealed lease rubric; a gate contract releases the deposit exactly once against the verdict digest. Live on GenLayer Studionet.">
 <style>
-  :root { --bg:#0d1426; --panel:#16203a; --fg:#e8eefc; --muted:#9fb2d8; --acc:#8cc8ff; --gold:#ffdc78; --green:#96f0aa; --red:#ff9d9d; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
-  header { padding:32px 20px 8px; max-width:980px; margin:0 auto; }
-  h1 { margin:0 0 6px; font-size:30px; }
-  .sub { color:var(--acc); font-size:17px; margin:0 0 4px; }
-  .note { color:var(--muted); font-size:14px; }
-  main { max-width:980px; margin:0 auto; padding:16px 20px 48px; }
-  section { background:var(--panel); border:1px solid #26355c; border-radius:14px; padding:20px; margin:18px 0; }
-  h2 { margin:0 0 12px; font-size:20px; color:var(--gold); }
-  h3 { margin:18px 0 8px; font-size:16px; color:var(--acc); }
-  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
-  input, textarea, select { width:100%; background:#0a1020; color:var(--fg); border:1px solid #2c3d68; border-radius:8px; padding:9px 11px; font-size:14px; }
-  textarea { min-height:74px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  @media (max-width:640px){ .row{grid-template-columns:1fr;} }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #26355c; vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  .just { color:var(--green); font-weight:700; }
-  .unjust { color:var(--red); font-weight:700; }
-  .mono { font-family: ui-monospace, Consolas, monospace; font-size:12.5px; word-break:break-all; }
-  a { color:var(--acc); }
-  .pill { display:inline-block; padding:2px 10px; border-radius:999px; background:#1e2c50; border:1px solid #33508f; font-size:12.5px; }
-  .quote { color:var(--muted); font-style:italic; }
-  .txlist li { margin:6px 0; }
-  footer { max-width:980px; margin:0 auto; padding:0 20px 36px; color:var(--muted); font-size:13px; }
+:root{
+  --bg:#081120; --bg2:#0b1830; --panel:#0e1d38; --panel2:#122544; --line:#1e3560;
+  --text:#e8eefc; --muted:#9db1d8; --faint:#6f87b3;
+  --accent:#3ddc97; --accent2:#57b8ff; --amber:#ffb454; --red:#ff6b7a; --gold:#ffd166;
+  --radius:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 60%,#0a1a33 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono);font-size:.82em;word-break:break-all}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:264px;flex:0 0 264px;background:rgba(8,17,34,.92);border-right:1px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:42px;height:42px;border-radius:10px}
+.brand h1{font-size:17px;margin:0;letter-spacing:.06em}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;color:var(--muted);border:1px solid transparent;font-size:14px}
+.nav a:hover{color:var(--text);text-decoration:none;background:var(--panel)}
+.nav a.active{color:var(--text);background:var(--panel2);border-color:var(--line)}
+.nav .n{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.side-card h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint)}
+.side-card p{margin:6px 0;font-size:13px;color:var(--muted);line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04240f;border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:default}
+.wallet-addr{font-family:var(--mono);font-size:12px;color:var(--accent);word-break:break-all}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.pill.live{color:var(--accent);border-color:#1d5c3f}.pill.live .dot{background:var(--accent)}
+.pill.snap{color:var(--amber);border-color:#6b4a17}.pill.snap .dot{background:var(--amber)}
+main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.topbar .crumb{color:var(--faint);font-size:13px}
+section.view{display:none}
+section.view.active{display:block}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--accent);margin:26px 0 6px}
+h2.hero{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:6px 0 10px}
+h2.sec{font-size:26px;margin:6px 0 8px}
+.lede{color:var(--muted);font-size:16px;line-height:1.6;max-width:760px}
+.grid{display:grid;gap:14px}
+.grid.stats{grid-template-columns:repeat(4,1fr);margin:20px 0}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{color:var(--muted);line-height:1.55;font-size:14px}
+.stat .big{font-size:32px;font-weight:700}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.stat .sub{color:var(--faint);font-size:12px;margin-top:2px}
+.step .num{font-family:var(--mono);color:var(--accent);font-size:13px}
+.step a.open{display:inline-block;margin-top:10px;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #223a66;font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--faint);flex:0 0 auto}
+.kv .v{text-align:right;word-break:break-all}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.badge.ok{background:#0d3b26;color:var(--accent);border:1px solid #1d5c3f}
+.badge.bad{background:#3d1420;color:var(--red);border:1px solid #6e2433}
+.badge.warn{background:#3a2a0e;color:var(--amber);border:1px solid #6b4a17}
+.badge.info{background:#12325c;color:var(--accent2);border:1px solid #24508f}
+blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(61,220,151,.06);color:#d7e6ff;font-size:14px;line-height:1.55;border-radius:0 8px 8px 0}
+blockquote.clause{border-left-color:var(--gold);background:rgba(255,209,102,.06)}
+.small{font-size:12px;color:var(--faint);line-height:1.5}
+.switcher{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.switcher button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px}
+.switcher button.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid #1c3160;text-align:left;vertical-align:top}
+th{color:var(--faint);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+tr:hover td{background:rgba(87,184,255,.04)}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:12px 0}
+.bar>div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#04101f;min-width:0;overflow:hidden;white-space:nowrap}
+.bar .t{background:var(--accent)} .bar .l{background:var(--gold)} .bar .h{background:#33477a;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.eq{font-family:var(--mono);background:#0a1730;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;word-break:break-word}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input[type=text],input[type=number],textarea,select{width:100%;background:#0a1730;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;font-family:inherit}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+textarea.mono,pre.mono{font-family:var(--mono);font-size:12px}
+pre{background:#0a1730;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:12px;line-height:1.6;color:#cfe2ff}
+.item-row{display:grid;grid-template-columns:1.2fr .6fr 1.6fr auto;gap:8px;margin-bottom:8px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{border:1px solid #6b4a17;background:rgba(255,180,84,.07);border-radius:10px;padding:12px 14px;font-size:13px;color:#ffd9a3;line-height:1.55;margin:14px 0}
+.notice.blue{border-color:#24508f;background:rgba(87,184,255,.07);color:#cfe2ff}
+.error-text{color:var(--red);font-size:13px;margin-top:8px}
+.ok-text{color:var(--accent);font-size:13px;margin-top:8px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:13px;line-height:1.7}
+.filters{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav a{padding:8px 10px;font-size:13px}
+  .nav .n{display:none}
+  main{padding:18px 16px 48px}
+  .grid.stats{grid-template-columns:1fr 1fr}
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .item-row{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:7px 6px}
+  .hide-m{display:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>DEPOSITDESK</h1>
-  <p class="sub">Consensus rental-deposit adjudication with a one-time release gate</p>
-  <p class="note">Live GenLayer Studionet demo. Validators judge each deduction item against the lease rubric; the gate releases the deposit exactly once against the verdict digest. This page renders the real on-chain demo record — every transaction links to the Studio Explorer.</p>
-  <p class="note" id="contracts"></p>
-</header>
-<main>
-  <section id="filing">
-    <h2>Case filing (demo view)</h2>
-    <p class="note">The form below mirrors <span class="mono">open_case</span> + <span class="mono">submit_evidence</span> on DepositTribunal, prefilled with the live Case A record. It is a read-only demonstration: submitting here sends nothing.</p>
-    <div class="row">
-      <div><label>Case ID</label><input id="f-case" readonly></div>
-      <div><label>Deposit (GEN)</label><input id="f-deposit" readonly></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/bearbaba/DEPOSITDESK/main/depositdesk-logo.png" alt="DEPOSITDESK logo">
+      <div><h1>DEPOSITDESK</h1><p>Rental deposits · V1.0</p></div>
     </div>
-    <div class="row">
-      <div><label>Landlord</label><input id="f-landlord" readonly></div>
-      <div><label>Tenant</label><input id="f-tenant" readonly></div>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-view="overview">Overview <span class="n">01</span></a>
+      <a href="#new-case" data-view="new-case">New deposit case <span class="n">02</span></a>
+      <a href="#verdicts" data-view="verdicts">Evidence &amp; verdicts <span class="n">03</span></a>
+      <a href="#release" data-view="release">Release <span class="n">04</span></a>
+      <a href="#audit" data-view="audit">Audit trail <span class="n">05</span></a>
+    </nav>
+    <div class="side-card">
+      <h3>Wallet</h3>
+      <p id="wallet-status">No wallet connected. Reads and Studio deep links work without one.</p>
+      <button class="btn" id="connect-btn" type="button">Connect wallet</button>
+      <p class="small">The wallet is used only to display your address and prefill case forms. This page never signs or sends a transaction; writes happen in GenLayer Studio.</p>
     </div>
-    <label>Lease deduction rubric (sealed by snapshot hash)</label>
-    <textarea id="f-rubric" readonly></textarea>
-    <label>Move-in handover brief</label>
-    <textarea id="f-handover" readonly></textarea>
-    <label>Landlord evidence brief (untrusted data)</label>
-    <textarea id="f-landlord-ev" readonly></textarea>
-    <label>Tenant evidence brief (untrusted data)</label>
-    <textarea id="f-tenant-ev" readonly></textarea>
-    <p class="note">Snapshot hash: <span class="mono" id="f-snapshot"></span></p>
-  </section>
+    <div class="side-card">
+      <h3>Network</h3>
+      <p>GenLayer Studionet · chain 61999</p>
+      <p><span class="pill" id="data-pill"><span class="dot"></span><span id="data-pill-text">loading data…</span></span></p>
+      <p class="small" id="data-note">Case, verdict and escrow state is read live from the contracts when the RPC answers; otherwise the bundled demo snapshot is shown and labelled.</p>
+    </div>
+    <div class="side-card">
+      <h3>Contracts</h3>
+      <p>DepositTribunal<br><a class="mono" href="https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369" target="_blank" rel="noopener">0x61c56e7…29369</a></p>
+      <p>DepositGate<br><a class="mono" href="https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc" target="_blank" rel="noopener">0x461C366…f8fCc</a></p>
+      <p><a href="https://github.com/bearbaba/DEPOSITDESK" target="_blank" rel="noopener">GitHub repository</a></p>
+    </div>
+  </aside>
 
-  <section id="verdicts">
-    <h2>Per-item verdicts</h2>
-    <div id="verdict-blocks">Loading on-chain record…</div>
-  </section>
+  <main>
+    <div class="topbar">
+      <div class="crumb">DEPOSITDESK workspace · <span id="crumb-view">Overview</span></div>
+      <span class="pill"><span class="dot" style="background:var(--accent2)"></span>Studionet test GEN · not audited</span>
+    </div>
 
-  <section id="release">
-    <h2>Release status</h2>
-    <div id="release-blocks">Loading…</div>
-  </section>
+    <!-- ============ OVERVIEW ============ -->
+    <section class="view" id="view-overview">
+      <p class="eyebrow">Consensus rental-deposit adjudication</p>
+      <h2 class="hero">Evidence settles the deposit.</h2>
+      <p class="lede">A landlord and tenant seal the lease deduction rubric and the move-in handover brief on-chain. GenLayer validators judge every claimed deduction item against that rubric — each verdict grounded in a verbatim evidence quote and a verbatim rubric clause — and a gate contract releases the deposit exactly once against the verdict digest.</p>
 
-  <section id="txs">
-    <h2>Transaction trail</h2>
-    <ul class="txlist" id="tx-list"></ul>
-  </section>
-</main>
-<footer>
-  Testnet demonstration only; not audited. Evidence briefs are public on-chain summaries. Full evidence: <a href="E2E_EVIDENCE.md">docs/E2E_EVIDENCE.md</a> · Repository: <a href="https://github.com/bearbaba/DEPOSITDESK">github.com/bearbaba/DEPOSITDESK</a>
-</footer>
+      <div class="grid stats">
+        <div class="card stat"><div class="big">02</div><div class="lbl">Intelligent Contracts</div><div class="sub">Tribunal + one-time release gate</div></div>
+        <div class="card stat"><div class="big">2</div><div class="lbl">Cases settled</div><div class="sub">Partial deduction · full refund</div></div>
+        <div class="card stat"><div class="big">0.08</div><div class="lbl">GEN moved through escrow</div><div class="sub">0.05 + 0.03 test GEN deposits</div></div>
+        <div class="card stat"><div class="big">5</div><div class="lbl">Abuse attempts rejected</div><div class="sub">7 rejected transactions in the trail</div></div>
+      </div>
+
+      <p class="eyebrow">Guided workflow</p>
+      <h2 class="sec">Three steps. One accountable record.</h2>
+      <div class="grid three">
+        <div class="card step"><div class="num">01</div><h3>Seal the lease rubric</h3><p>Open a case with the deduction rubric and handover brief, sealed together by an on-chain snapshot hash. Fund the exact deposit into the gate.</p><a class="open" href="#new-case">Open →</a></div>
+        <div class="card step"><div class="num">02</div><h3>Validators judge each deduction</h3><p>Both sides submit evidence briefs. Validators must agree on every item's amount and outcome before a verdict is recorded.</p><a class="open" href="#verdicts">Open →</a></div>
+        <div class="card step"><div class="num">03</div><h3>Gate releases exactly once</h3><p>The gate re-derives the verdict digest, settles storage before transferring, and pays tenant and landlord. A second release reverts.</p><a class="open" href="#release">Open →</a></div>
+      </div>
+
+      <p class="eyebrow">Network integrity</p>
+      <h2 class="sec">Pinned contracts</h2>
+      <p class="lede">Verify protocol and linkage directly before writing. The live read check calls the contracts' view methods on Studionet.</p>
+      <div class="card" style="margin-top:14px">
+        <div class="kv"><span class="k">DepositTribunal</span><span class="v"><a class="mono" href="https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369" target="_blank" rel="noopener">0x61c56e72587512141b23068c638b76A249929369</a></span></div>
+        <div class="kv"><span class="k">Tribunal protocol</span><span class="v" id="pin-tribunal-proto">not checked yet</span></div>
+        <div class="kv"><span class="k">Cases opened / verdicts</span><span class="v" id="pin-tribunal-stats">—</span></div>
+        <div class="kv"><span class="k">DepositGate</span><span class="v"><a class="mono" href="https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc" target="_blank" rel="noopener">0x461C366A47e84a9625D5360b44783db6b0718fCc</a></span></div>
+        <div class="kv"><span class="k">Gate protocol</span><span class="v" id="pin-gate-proto">not checked yet</span></div>
+        <div class="kv"><span class="k">Gate → tribunal binding</span><span class="v" id="pin-gate-binding">—</span></div>
+        <div class="kv"><span class="k">Deposits funded / released</span><span class="v" id="pin-gate-stats">—</span></div>
+        <div class="row-actions">
+          <button class="btn secondary" id="live-check-btn" type="button">Run live read check</button>
+          <span class="small" id="live-check-note">Reads run against https://studio.genlayer.com/api (gen_call). Nothing is written.</span>
+        </div>
+      </div>
+
+      <p class="eyebrow">Filing view</p>
+      <h2 class="sec">Case A exactly as sealed on-chain</h2>
+      <div class="card" id="overview-filing"><p>Loading case record…</p></div>
+
+      <div class="grid two" style="margin-top:14px">
+        <div class="card">
+          <h3>Case A — partial justified deduction</h3>
+          <p>Wall repaint 0.02 GEN <span class="badge ok">JUSTIFIED</span> with painter invoice; deep cleaning 0.015 GEN <span class="badge bad">UNJUSTIFIED</span> for lack of evidence. Tenant refunded 0.03 GEN.</p>
+          <p><a href="#verdicts">Read the per-item verdicts →</a></p>
+        </div>
+        <div class="card">
+          <h3>Case B — full refund</h3>
+          <p>The bedroom carpet stain was recorded at move-in, so the 0.01 GEN removal claim was <span class="badge bad">UNJUSTIFIED</span> and the tenant received the full 0.03 GEN back.</p>
+          <p><a href="#release">See the release status →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW CASE ============ -->
+    <section class="view" id="view-new-case">
+      <p class="eyebrow">Step 01 · Seal the lease rubric</p>
+      <h2 class="sec">New deposit case</h2>
+      <p class="lede">Build a case exactly the way <code>DepositTribunal.open_case</code> seals it. The snapshot hash below is computed in your browser with the contract's own formula — SHA-256 over the canonical JSON of rubric + handover brief — so you can verify it against the sealed demo cases before anything is sent on-chain.</p>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Case builder</h3>
+        <div class="grid two">
+          <div>
+            <label for="f-case-id">Case ID</label>
+            <input type="text" id="f-case-id" value="my-deposit-case-1">
+            <label for="f-landlord">Landlord address</label>
+            <input type="text" id="f-landlord" placeholder="0x…" class="mono">
+            <label for="f-tenant">Tenant address</label>
+            <input type="text" id="f-tenant" placeholder="0x…" class="mono">
+            <label for="f-deposit">Deposit amount (GEN)</label>
+            <input type="number" id="f-deposit" value="0.05" step="0.001" min="0">
+          </div>
+          <div>
+            <label for="f-rubric">Lease deduction rubric (sealed)</label>
+            <textarea id="f-rubric">Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a repair invoice or dated photo evidence in the landlord evidence. Cleaning deductions require evidence that the unit was returned dirtier than the handover condition. Normal wear is not deductible.</textarea>
+            <label for="f-handover">Move-in handover brief (sealed)</label>
+            <textarea id="f-handover">Move-in handover: living-room wall freshly painted white, no marks. Kitchen and bathroom professionally cleaned.</textarea>
+          </div>
+        </div>
+
+        <label>Deduction items claimed by the landlord</label>
+        <div id="items-editor"></div>
+        <div class="row-actions">
+          <button class="btn secondary small" id="add-item-btn" type="button">+ Add deduction item</button>
+          <span class="small" id="items-total"></span>
+        </div>
+
+        <label for="f-tenant-brief">Tenant evidence brief (rebuttal)</label>
+        <textarea id="f-tenant-brief" placeholder="The tenant's account of the move-out condition…"></textarea>
+
+        <div class="notice blue">
+          <strong>Snapshot hash preview</strong> — computed as the contract computes it:
+          <code>sha256(json({"handover_brief": …, "lease_rubric": …}))</code><br>
+          <span class="mono" id="snapshot-preview">computing…</span><br>
+          <span class="small" id="snapshot-verify"></span>
+        </div>
+        <div class="row-actions">
+          <button class="btn secondary" id="load-case-a-btn" type="button">Load Case A values (verify hash)</button>
+          <button class="btn secondary" id="download-json-btn" type="button">Download case JSON</button>
+        </div>
+        <p class="error-text" id="builder-errors"></p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Contract-call payloads</h3>
+        <p>These are the exact calls, in order. This page does not send them — run them from GenLayer Studio or the SDK with the landlord/operator wallet. Amounts inside the landlord brief are written in wei because the tribunal requires each claimed amount to appear verbatim in the landlord evidence.</p>
+        <pre class="mono" id="payloads">Fill the builder above…</pre>
+        <div class="row-actions">
+          <button class="btn secondary small" data-copy="payloads" type="button">Copy payloads</button>
+          <a class="btn secondary small" href="https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369" target="_blank" rel="noopener">Open DepositTribunal in Studio Explorer</a>
+          <a class="btn secondary small" href="https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc" target="_blank" rel="noopener">Open DepositGate in Studio Explorer</a>
+        </div>
+        <label>Run the full demo flow locally (deploys fresh contracts and replays Case A + Case B)</label>
+        <pre class="mono" id="run-commands">git clone https://github.com/bearbaba/DEPOSITDESK
+cd DEPOSITDESK
+python3 -m unittest discover -s tests -v   # 43 tests
+python3 scripts/deploy_and_demo.py         # Studionet; reads key from ~/.local/share/open-math/muse-agent.key</pre>
+        <div class="row-actions"><button class="btn secondary small" data-copy="run-commands" type="button">Copy commands</button></div>
+        <p class="small">The demo script replays the two sealed demo cases end-to-end. For your own case, send the payloads above against the pinned contracts (or your fresh deployment) in the same order: open_case → fund_deposit (exact deposit, payable) → submit_evidence ×2 → adjudicate → release with the verdict digest returned by get_verdict.</p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Live case lookup</h3>
+        <p>Read any case straight from the contracts by ID — try <code>depositdesk-a</code> or <code>depositdesk-b</code>.</p>
+        <div class="row-actions" style="margin-top:6px">
+          <input type="text" id="lookup-id" value="depositdesk-a" style="flex:1;min-width:200px" class="mono">
+          <button class="btn" id="lookup-btn" type="button">Look up on-chain</button>
+        </div>
+        <div id="lookup-result" style="margin-top:12px"><p class="small">No lookup yet.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ VERDICTS ============ -->
+    <section class="view" id="view-verdicts">
+      <p class="eyebrow">Step 02 · Validators judge each deduction</p>
+      <h2 class="sec">Evidence &amp; verdicts</h2>
+      <p class="lede">Every verdict item is grounded twice: the quote must appear verbatim in the evidence record, and the clause verbatim in the sealed lease rubric. Validators independently re-derive the items and must agree on each amount and outcome.</p>
+      <div class="switcher" id="case-switcher-verdicts"></div>
+      <div id="filing-view"></div>
+      <p class="eyebrow">Per-item verdicts</p>
+      <div id="verdict-items"></div>
+      <div class="card" id="verdict-totals" style="margin-top:14px"></div>
+    </section>
+
+    <!-- ============ RELEASE ============ -->
+    <section class="view" id="view-release">
+      <p class="eyebrow">Step 03 · Gate releases exactly once</p>
+      <h2 class="sec">Release</h2>
+      <p class="lede">The gate re-derives the verdict digest from public tribunal records, zeroes the escrow in storage before any GEN moves, and asserts conservation on every write. This is the release status section for both settled cases.</p>
+      <div class="switcher" id="case-switcher-release"></div>
+      <div class="card" id="release-panel"></div>
+
+      <p class="eyebrow">Safety proofs</p>
+      <h2 class="sec">Five abuse attempts, rejected on-chain</h2>
+      <p class="lede">Each attempt finalized with an execution error and the escrow readback unchanged. Two attempts were retried during the demo run, so the transaction trail holds seven rejected transactions for these five kinds.</p>
+      <div class="card" style="margin-top:14px;overflow-x:auto">
+        <table>
+          <thead><tr><th>Attempt</th><th>Why the contract rejects it</th><th>Rejected tx</th></tr></thead>
+          <tbody id="abuse-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ AUDIT ============ -->
+    <section class="view" id="view-audit">
+      <p class="eyebrow">Audit trail</p>
+      <h2 class="sec">Transaction trail</h2>
+      <p class="lede">All 21 Studionet transactions behind this workspace: deployments, case filings, evidence, adjudications, releases — and the rejected abuse attempts. Every row links to Studio Explorer.</p>
+      <div class="filters" id="audit-filters">
+        <button type="button" data-filter="all" class="active">All (21)</button>
+        <button type="button" data-filter="success">Finalized · success (14)</button>
+        <button type="button" data-filter="rejected">Rejected (7)</button>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Transaction</th><th class="hide-m">Case</th><th>Result</th><th>Explorer</th></tr></thead>
+          <tbody id="audit-table"></tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">Rejected transactions are FINALIZED with an execution ERROR — the attempt is on record, and the escrow state readback after each one proves no funds moved. Full table with notes: <a href="https://github.com/bearbaba/DEPOSITDESK/blob/main/docs/E2E_EVIDENCE.md" target="_blank" rel="noopener">docs/E2E_EVIDENCE.md</a>.</p>
+    </section>
+
+    <footer>
+      <p><strong>Honest scope.</strong> DEPOSITDESK is a Studionet testnet demonstration using test GEN; it is not audited and not for real deposits. In the demo, the tenant of record never signs — the operator submits tenant evidence on their behalf and refunds arrive as passive receipts. This page performs reads only: it never signs, sends, or claims an on-chain write.</p>
+      <p>Contracts: <a href="https://explorer-studio.genlayer.com/address/0x61c56e72587512141b23068c638b76A249929369" target="_blank" rel="noopener">DepositTribunal</a> · <a href="https://explorer-studio.genlayer.com/address/0x461C366A47e84a9625D5360b44783db6b0718fCc" target="_blank" rel="noopener">DepositGate</a> · <a href="https://github.com/bearbaba/DEPOSITDESK" target="_blank" rel="noopener">Source &amp; tests</a> · <a href="https://github.com/bearbaba/DEPOSITDESK/blob/main/docs/E2E_EVIDENCE.md" target="_blank" rel="noopener">E2E evidence</a></p>
+    </footer>
+  </main>
+</div>
 <script>
-const EXPLORER = "https://explorer-studio.genlayer.com";
-const gen = wei => (Number(BigInt(wei)) / 1e18).toFixed(4).replace(/0+$/,"").replace(/\.$/,"") + " GEN";
-const txLink = h => `<a href="${EXPLORER}/tx/${h}" target="_blank" rel="noopener">${h}</a>`;
-const addrLink = a => `<a href="${EXPLORER}/address/${a}" target="_blank" rel="noopener">${a}</a>`;
+"use strict";
+const TRIBUNAL="0x61c56e72587512141b23068c638b76A249929369";
+const GATE="0x461C366A47e84a9625D5360b44783db6b0718fCc";
+const RPC="https://studio.genlayer.com/api";
+const EXPLORER="https://explorer-studio.genlayer.com";
+const READ_FROM="0x5ca25dee4373049bc99767ea64644fc97a2b9cf0";
+const CASE_A_SNAPSHOT="a8d2490db0c80c7c119bb7af363f33e7d8a0622368b55375e4d366d8499c14ac";
+let DB=null, selectedCase="depositdesk-a", walletAddr="", liveOk=false, liveNote="";
 
-fetch("data.json").then(r => r.json()).then(d => {
-  document.getElementById("contracts").innerHTML =
-    `DepositTribunal: <span class="mono">${addrLink(d.tribunal)}</span><br>DepositGate: <span class="mono">${addrLink(d.gate)}</span>`;
-  const a = d.cases[0];
-  document.getElementById("f-case").value = a.case_id;
-  document.getElementById("f-deposit").value = gen(a.deposit_wei);
-  document.getElementById("f-landlord").value = a.landlord;
-  document.getElementById("f-tenant").value = a.tenant;
-  document.getElementById("f-rubric").value = a.lease_rubric;
-  document.getElementById("f-handover").value = a.handover_brief;
-  document.getElementById("f-landlord-ev").value = a.landlord_evidence;
-  document.getElementById("f-tenant-ev").value = a.tenant_evidence;
-  document.getElementById("f-snapshot").textContent = a.snapshot_sha256;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=h=>h?h.slice(0,10)+"…"+h.slice(-6):"—";
+const txLink=h=>`<a class="mono" href="${EXPLORER}/tx/${h}" target="_blank" rel="noopener">${short(h)}</a>`;
+const addrLink=a=>`<a class="mono" href="${EXPLORER}/address/${a}" target="_blank" rel="noopener">${short(a)}</a>`;
+function weiToGen(w){const b=BigInt(w);const s=b.toString().padStart(19,"0");const i=s.slice(0,-18),f=s.slice(-18).replace(/0+$/,"");return f?i+"."+f:i;}
+function genToWei(g){g=String(g).trim();if(!/^\d+(\.\d{1,18})?$/.test(g))return null;const[i,f=""]=g.split(".");return BigInt(i)*10n**18n+BigInt(f.padEnd(18,"0"));}
+function fmtDate(ts){try{return new Date(Number(ts)*1000).toISOString().slice(0,16).replace("T"," ")+" UTC";}catch(e){return "—";}}
+function caseById(id){return DB.cases.find(c=>c.case_id===id);}
+function findTx(label){const t=DB.transactions.find(t=>t.label===label);return t?t.hash:"";}
+function findTxLike(part){const t=DB.transactions.find(t=>t.label.includes(part));return t?t.hash:"";}
 
-  document.getElementById("verdict-blocks").innerHTML = d.cases.map(c => `
-    <h3>${c.case_id} — deposit ${gen(c.deposit_wei)}</h3>
-    <table><thead><tr><th>Item</th><th>Amount</th><th>Verdict</th><th>Grounding</th></tr></thead>
-    <tbody>${c.verdict.items.map(i => `
-      <tr><td>${i.label}</td><td>${gen(i.amount_wei)}</td>
-      <td class="${i.outcome === "JUSTIFIED" ? "just" : "unjust"}">${i.outcome}</td>
-      <td><span class="quote">“${i.quote}”</span><br><span class="note">Rubric: “${i.clause}”</span><br>${i.reason}</td></tr>`).join("")}
-    </tbody></table>
-    <p>Total justified deduction: <strong>${gen(c.verdict.total_deduction_wei)}</strong> · Tenant refund: <strong>${gen(c.verdict.tenant_refund_wei)}</strong></p>
-    <p class="note">Verdict digest: <span class="mono">${c.verdict.verdict_digest}</span></p>`).join("");
+/* ---------- GenLayer calldata (encode/decode) + RLP, for gen_call reads ---------- */
+function uleb(n){n=BigInt(n);const out=[];if(n===0n)return[0];while(n>0n){let c=Number(n&0x7fn);n>>=7n;if(n>0n)c|=0x80;out.push(c);}return out;}
+function cdEncode(v,out){
+  if(v===null||v===undefined){out.push(0);return;}
+  if(v===true){out.push(16);return;}
+  if(v===false){out.push(8);return;}
+  if(typeof v==="bigint"||typeof v==="number"){let b=BigInt(v);if(b>=0n){out.push(...uleb((b<<3n)|1n));}else{out.push(...uleb(((-b-1n)<<3n)|2n));}return;}
+  if(typeof v==="string"){const b=new TextEncoder().encode(v);out.push(...uleb((BigInt(b.length)<<3n)|4n),...b);return;}
+  if(Array.isArray(v)){out.push(...uleb((BigInt(v.length)<<3n)|5n));v.forEach(x=>cdEncode(x,out));return;}
+  if(typeof v==="object"){const keys=Object.keys(v).sort();out.push(...uleb((BigInt(keys.length)<<3n)|6n));for(const k of keys){const b=new TextEncoder().encode(k);out.push(...uleb(b.length),...b);cdEncode(v[k],out);}return;}
+  throw new Error("unsupported calldata value");
+}
+function rlpBytes(b){if(b.length===1&&b[0]<0x80)return b.slice();if(b.length<=55)return[0x80+b.length,...b];const l=[];let n=b.length;while(n>0){l.unshift(n&0xff);n>>=8;}return[0xb7+l.length,...l,...b];}
+function rlpList(items){const payload=items.flatMap(rlpBytes);if(payload.length<=55)return[0xc0+payload.length,...payload];const l=[];let n=payload.length;while(n>0){l.unshift(n&0xff);n>>=8;}return[0xf7+l.length,...l,...payload];}
+function bytesToHex(b){return "0x"+b.map(x=>x.toString(16).padStart(2,"0")).join("");}
+function hexToBytes(h){h=h.startsWith("0x")?h.slice(2):h;const out=[];for(let i=0;i<h.length;i+=2)out.push(parseInt(h.slice(i,i+2),16));return out;}
+function cdDecode(bytes){
+  let pos=0;
+  function readUleb(){let ret=0n,off=0n;while(true){if(pos>=bytes.length)throw new Error("truncated calldata");const m=bytes[pos++];ret|=BigInt(m&0x7f)<<off;off+=7n;if(!(m&0x80))break;}return ret;}
+  function take(n){const r=bytes.slice(pos,pos+n);if(r.length<n)throw new Error("truncated calldata");pos+=n;return r;}
+  function impl(){
+    const code=readUleb();const typ=Number(code&7n);
+    if(typ===0){if(code===0n)return null;if(code===8n)return false;if(code===16n)return true;if(code===24n)return "0x"+take(20).map(x=>x.toString(16).padStart(2,"0")).join("");throw new Error("unknown special");}
+    const n=code>>3n;
+    if(typ===1)return n;
+    if(typ===2)return -n-1n;
+    if(typ===3)return take(Number(n));
+    if(typ===4)return new TextDecoder().decode(new Uint8Array(take(Number(n))));
+    if(typ===5){const a=[];for(let i=0;i<Number(n);i++)a.push(impl());return a;}
+    if(typ===6){const o={};for(let i=0;i<Number(n);i++){const kl=Number(readUleb());const k=new TextDecoder().decode(new Uint8Array(take(kl)));o[k]=impl();}return o;}
+    throw new Error("invalid calldata type");
+  }
+  return impl();
+}
+let rpcSeq=0;
+async function genRead(to,method,args){
+  const cd=[];cdEncode(args&&args.length?{"":method,"args":args}:{"":method},cd);
+  const data=bytesToHex(rlpList([cd,[0]]));
+  const res=await fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:++rpcSeq,method:"gen_call",params:[{type:"read",to,from:walletAddr||READ_FROM,data,transaction_hash_variant:"latest-nonfinal"}]})});
+  if(!res.ok)throw new Error("RPC HTTP "+res.status);
+  const j=await res.json();
+  if(j.error)throw new Error("RPC error: "+(j.error.message||JSON.stringify(j.error)));
+  return cdDecode(hexToBytes(j.result));
+}
+async function readJson(to,method,args){const out=await genRead(to,method,args);if(typeof out!=="string")return out;if(!out)return null;return JSON.parse(out);}
 
-  document.getElementById("release-blocks").innerHTML = d.cases.map(c => `
-    <h3>${c.case_id} <span class="pill">${c.escrow.status}</span></h3>
-    <table><tbody>
-      <tr><th>Deposit held</th><td>${gen(c.escrow.held)}</td></tr>
-      <tr><th>Paid to tenant</th><td>${gen(c.escrow.tenant_paid)}</td></tr>
-      <tr><th>Paid to landlord</th><td>${gen(c.escrow.landlord_paid)}</td></tr>
-      <tr><th>Conservation</th><td>${c.escrow.conserved ? "tenant + landlord + held = deposit ✓" : "VIOLATED"}</td></tr>
-    </tbody></table>`).join("");
+/* ---------- snapshot hash (contract formula) ---------- */
+function pyJsonEscape(s){let r="";for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);r+=c>0x7e?"\\u"+c.toString(16).padStart(4,"0"):s[i];}return r;}
+async function snapshotHash(rubric,handover){
+  const canonical=pyJsonEscape(JSON.stringify({handover_brief:handover,lease_rubric:rubric}));
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical));
+  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
 
-  document.getElementById("tx-list").innerHTML = d.transactions.map(t =>
-    `<li>${t.label} — <span class="mono">${txLink(t.hash)}</span> <span class="pill">${t.result}</span></li>`).join("");
-}).catch(e => {
-  document.getElementById("verdict-blocks").textContent = "Could not load data.json: " + e;
+/* ---------- routing ---------- */
+const VIEWS={"overview":"Overview","new-case":"New deposit case","verdicts":"Evidence & verdicts","release":"Release","audit":"Audit trail"};
+function route(){
+  let v=(location.hash||"#overview").slice(1);
+  if(!VIEWS[v])v="overview";
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("active",s.id==="view-"+v));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.view===v));
+  $("crumb-view").textContent=VIEWS[v];
+  window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- rendering ---------- */
+function outcomeBadge(o){return o==="JUSTIFIED"?'<span class="badge ok">JUSTIFIED</span>':'<span class="badge bad">UNJUSTIFIED</span>';}
+function filingHtml(c,compact){
+  const openTx=findTx(c.case_id==="depositdesk-a"?"open case A":"open case B");
+  const tenantEv=c.tenant_evidence?esc(c.tenant_evidence):`<em>Recorded on-chain — see the tenant-evidence transaction in the trail (text loads with a live read).</em>`;
+  return `
+  <div class="kv"><span class="k">Case</span><span class="v"><strong>${esc(c.case_id)}</strong> · status ${esc(c.status||"—")} · opened ${fmtDate(c.opened_at)}</span></div>
+  <div class="kv"><span class="k">Landlord</span><span class="v">${addrLink(c.landlord)}</span></div>
+  <div class="kv"><span class="k">Tenant</span><span class="v">${addrLink(c.tenant)}</span></div>
+  <div class="kv"><span class="k">Deposit</span><span class="v">${weiToGen(c.deposit_wei)} GEN <span class="small">(${esc(String(c.deposit_wei))} wei)</span></span></div>
+  <div class="kv"><span class="k">Snapshot hash</span><span class="v mono">${esc(c.snapshot_sha256)}</span></div>
+  <div class="kv"><span class="k">Case opening tx</span><span class="v">${openTx?txLink(openTx):"—"}</span></div>
+  <label>Sealed lease rubric</label><blockquote class="clause">${esc(c.lease_rubric)}</blockquote>
+  <label>Sealed handover brief</label><blockquote>${esc(c.handover_brief)}</blockquote>
+  ${compact?"":`<label>Landlord evidence brief</label><blockquote>${esc(c.landlord_evidence)}</blockquote>
+  <label>Tenant evidence brief</label><blockquote>${tenantEv}</blockquote>
+  <div class="kv"><span class="k">Landlord evidence SHA-256</span><span class="v mono">${esc(c.landlord_evidence_sha256||"—")}</span></div>
+  <div class="kv"><span class="k">Tenant evidence SHA-256</span><span class="v mono">${esc(c.tenant_evidence_sha256||"—")}</span></div>`}`;
+}
+function renderSwitchers(){
+  const html=DB.cases.map(c=>`<button type="button" data-case="${c.case_id}" class="${c.case_id===selectedCase?"active":""}">${c.case_id==="depositdesk-a"?"Case A · depositdesk-a":"Case B · depositdesk-b"}</button>`).join("");
+  $("case-switcher-verdicts").innerHTML=html;
+  $("case-switcher-release").innerHTML=html;
+  document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>{selectedCase=b.dataset.case;renderSwitchers();renderCaseViews();}));
+}
+function renderCaseViews(){
+  const c=caseById(selectedCase);if(!c)return;
+  $("filing-view").innerHTML=`<div class="card"><h3>Filing view — ${esc(c.case_id)} as sealed on-chain</h3>${filingHtml(c,false)}</div>`;
+  const v=c.verdict;
+  $("verdict-items").innerHTML=v.items.map((it,i)=>`
+    <div class="card" style="margin-bottom:12px">
+      <h3>${i+1}. ${esc(it.label)} — ${weiToGen(it.amount_wei)} GEN ${outcomeBadge(it.outcome)}</h3>
+      <p class="small">Claimed amount: ${esc(String(it.amount_wei))} wei (must appear verbatim in the landlord evidence)</p>
+      <label>Verbatim evidence quote</label><blockquote>“${esc(it.quote)}”</blockquote>
+      <label>Verbatim rubric clause</label><blockquote class="clause">“${esc(it.clause)}”</blockquote>
+      <label>Validator rationale</label><p>${esc(it.reason)}</p>
+    </div>`).join("");
+  const adjTx=findTxLike("adjudicate "+c.case_id);
+  $("verdict-totals").innerHTML=`
+    <h3>Verdict totals</h3>
+    <div class="kv"><span class="k">Total justified deduction</span><span class="v">${weiToGen(v.total_deduction_wei)} GEN</span></div>
+    <div class="kv"><span class="k">Tenant refund</span><span class="v">${weiToGen(v.tenant_refund_wei)} GEN</span></div>
+    <div class="kv"><span class="k">Verdict digest</span><span class="v mono">${esc(v.verdict_digest)}</span></div>
+    <div class="kv"><span class="k">Adjudicated</span><span class="v">${fmtDate(v.adjudicated_at)}</span></div>
+    <div class="kv"><span class="k">Adjudication tx</span><span class="v">${adjTx?txLink(adjTx):"—"}</span></div>
+    <p class="small">The digest pins case + snapshot hash + both evidence hashes + items + total. The gate re-derives it before paying; a release carrying any other digest reverts.</p>`;
+  renderRelease(c);
+}
+function renderRelease(c){
+  const e=c.escrow;const dep=BigInt(e.deposit_wei),t=BigInt(e.tenant_paid),l=BigInt(e.landlord_paid),h=BigInt(e.held);
+  const pct=x=>dep===0n?0:Number(x*1000n/dep)/10;
+  const relTx=c.case_id==="depositdesk-a"?findTx("release A"):findTx("release B full refund");
+  const fundTx=c.case_id==="depositdesk-a"?findTx("fund case A deposit"):findTx("fund case B deposit");
+  const conserved=(t+l+h===dep);
+  $("release-panel").innerHTML=`
+    <h3>Release status — ${esc(c.case_id)} <span class="badge ${e.status==="RELEASED"?"ok":"warn"}">${esc(e.status)}</span></h3>
+    <div class="bar">
+      ${t>0n?`<div class="t" style="width:${pct(t)}%">Tenant ${weiToGen(t)}</div>`:""}
+      ${l>0n?`<div class="l" style="width:${pct(l)}%">Landlord ${weiToGen(l)}</div>`:""}
+      ${h>0n?`<div class="h" style="width:${pct(h)}%">Held ${weiToGen(h)}</div>`:""}
+    </div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Tenant paid ${weiToGen(t)} GEN</span><span><i style="background:var(--gold)"></i>Landlord paid ${weiToGen(l)} GEN</span><span><i style="background:#33477a"></i>Still held ${weiToGen(h)} GEN</span></div>
+    <div class="eq" style="margin-top:14px">conservation: tenant_paid + landlord_paid + held = deposit<br>${weiToGen(t)} + ${weiToGen(l)} + ${weiToGen(h)} = ${weiToGen(dep)} GEN ${conserved?'<span class="badge ok">CONSERVED</span>':'<span class="badge bad">VIOLATED</span>'}</div>
+    <div class="kv"><span class="k">Funded</span><span class="v">${fmtDate(e.funded_at)} · ${fundTx?txLink(fundTx):"—"}</span></div>
+    <div class="kv"><span class="k">Released</span><span class="v">${e.released_at?fmtDate(e.released_at):"—"} · ${relTx?txLink(relTx):"—"}</span></div>
+    <div class="kv"><span class="k">Pinned verdict digest</span><span class="v mono">${esc(e.verdict_digest||"—")}</span></div>
+    <p class="small">Release is zero-before-transfer: the escrow is marked RELEASED and held zeroed in storage before any GEN moves, so a replayed release reverts instead of paying twice.</p>`;
+}
+function renderAbuse(){
+  const rows=[
+    ["Release before verdict","The gate asks the tribunal for a verdict; none exists yet, so the release reverts with the deposit still held.",findTxLike("release A before verdict")],
+    ["Wrong verdict digest","The supplied digest does not match the digest re-derived from tribunal records — the release must pin the real verdict.",findTxLike("release A wrong digest")],
+    ["Release by an unrelated account","Only the landlord, tenant or operator may release; a third-party wallet is rejected before any state changes.",findTxLike("release A by stranger")],
+    ["Double-release replay","The escrow is already RELEASED and held is zero; the replay reverts instead of paying a second time.",findTxLike("release A replay")],
+    ["Wrong-amount funding","fund_deposit requires the exact case deposit; an under- or over-payment reverts and no escrow is created.",findTxLike("fund case B wrong amount")],
+  ];
+  $("abuse-table").innerHTML=rows.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${r[2]?txLink(r[2]):"—"} <span class="badge bad">ERROR</span></td></tr>`).join("");
+}
+function renderAudit(filter){
+  const rows=DB.transactions.map((t,i)=>{
+    const rejected=t.label.includes("expect rejection");
+    const cs=t.label.includes("case A")||t.label.includes("depositdesk-a")||t.label.includes(" A")?"Case A":(t.label.includes("case B")||t.label.includes("depositdesk-b")||t.label.includes(" B")?"Case B":"—");
+    return {i:i+1,...t,rejected,cs};
+  }).filter(r=>filter==="all"||(filter==="rejected"?r.rejected:!r.rejected));
+  $("audit-table").innerHTML=rows.map(r=>`<tr><td>${r.i}</td><td>${esc(r.label.replace(" (expect rejection)",""))}</td><td class="hide-m">${r.cs}</td><td>${r.rejected?'<span class="badge bad">FINALIZED · ERROR</span>':'<span class="badge ok">FINALIZED · SUCCESS</span>'}</td><td>${txLink(r.hash)}</td></tr>`).join("");
+}
+function renderOverviewFiling(){
+  const a=caseById("depositdesk-a");
+  $("overview-filing").innerHTML=filingHtml(a,true)+`<p style="margin-top:10px"><a href="#verdicts">Open the full filing view with both evidence briefs →</a></p>`;
+}
+function renderAll(){renderSwitchers();renderCaseViews();renderAbuse();renderAudit("all");renderOverviewFiling();}
+</script>
+<script>
+"use strict";
+/* ---------- case builder ---------- */
+const itemsEl=document.getElementById("items-editor");
+function addItem(label,amount,note){
+  const row=document.createElement("div");row.className="item-row";
+  row.innerHTML=`<input type="text" class="it-label" placeholder="Item (e.g. repaint living-room wall)" value="${esc(label||"")}">
+  <input type="number" class="it-amount" placeholder="GEN" step="0.001" min="0" value="${esc(amount||"")}">
+  <input type="text" class="it-note" placeholder="Evidence note (invoice / dated photo reference…)" value="${esc(note||"")}">
+  <button type="button" class="btn secondary small it-remove">Remove</button>`;
+  row.querySelector(".it-remove").addEventListener("click",()=>{row.remove();refreshBuilder();});
+  row.querySelectorAll("input").forEach(i=>i.addEventListener("input",refreshBuilder));
+  itemsEl.appendChild(row);
+}
+function readItems(){
+  return [...itemsEl.querySelectorAll(".item-row")].map(r=>({
+    label:r.querySelector(".it-label").value.trim(),
+    amountGen:r.querySelector(".it-amount").value.trim(),
+    note:r.querySelector(".it-note").value.trim()
+  })).filter(x=>x.label||x.amountGen||x.note);
+}
+function builderState(){
+  const caseId=$("f-case-id").value.trim(),landlord=$("f-landlord").value.trim(),tenant=$("f-tenant").value.trim();
+  const depositWei=genToWei($("f-deposit").value);
+  const rubric=$("f-rubric").value,handover=$("f-handover").value,tenantBrief=$("f-tenant-brief").value.trim();
+  const items=readItems().map(x=>({...x,wei:genToWei(x.amountGen)}));
+  const landlordBrief=items.map((x,i)=>`DEDUCTION ${i+1}: ${x.label} | ${x.wei!==null?x.wei.toString():"<invalid amount>"} wei.${x.note?" "+x.note:""}`).join(" ");
+  const errors=[];
+  const addrOk=a=>/^0x[0-9a-fA-F]{40}$/.test(a)&&a.toLowerCase()!=="0x"+"0".repeat(40);
+  if(!caseId||caseId.length>96)errors.push("Case ID must be 1–96 characters.");
+  if(!addrOk(landlord))errors.push("Landlord address must be a nonzero 0x address.");
+  if(!addrOk(tenant))errors.push("Tenant address must be a nonzero 0x address.");
+  if(addrOk(landlord)&&addrOk(tenant)&&landlord.toLowerCase()===tenant.toLowerCase())errors.push("Landlord and tenant must differ (the contract rejects identical parties).");
+  if(depositWei===null||depositWei<=0n)errors.push("Deposit must be a positive GEN amount.");
+  if(!rubric.trim())errors.push("Lease rubric is required (sealed at open).");
+  if(!handover.trim())errors.push("Handover brief is required (sealed at open).");
+  if(rubric.includes("<<<UNTRUSTED_EVIDENCE>>>")||handover.includes("<<<UNTRUSTED_EVIDENCE>>>")||landlordBrief.includes("<<<UNTRUSTED_EVIDENCE>>>")||tenantBrief.includes("<<<UNTRUSTED_EVIDENCE>>>"))errors.push("Reserved evidence delimiters are rejected by the contract — remove them.");
+  if(!items.length)errors.push("Add at least one deduction item.");
+  items.forEach((x,i)=>{if(!x.label)errors.push(`Item ${i+1}: label required.`);if(x.wei===null||x.wei<=0n)errors.push(`Item ${i+1}: amount must be a positive GEN value.`);if(!x.note)errors.push(`Item ${i+1}: add an evidence note (invoice or dated photo reference) — unsupported claims are judged UNJUSTIFIED.`);});
+  const total=items.reduce((s,x)=>s+(x.wei||0n),0n);
+  if(depositWei!==null&&total>depositWei)errors.push("Claimed items exceed the deposit; the tribunal caps justified deductions at the deposit.");
+  return {caseId,landlord,tenant,depositWei,rubric,handover,tenantBrief,items,landlordBrief,total,errors};
+}
+async function refreshBuilder(){
+  const s=builderState();
+  $("items-total").textContent=s.items.length?`Claimed total: ${weiToGen(s.total)} GEN of ${s.depositWei!==null?weiToGen(s.depositWei):"?"} GEN deposit`:"";
+  $("builder-errors").textContent=s.errors.join(" ");
+  const hash=await snapshotHash(s.rubric,s.handover);
+  $("snapshot-preview").textContent=hash;
+  $("snapshot-verify").textContent=hash===CASE_A_SNAPSHOT?"✓ Matches the sealed Case A snapshot hash (a8d2490d…c14ac) — the preview formula is the contract's.":"Tip: “Load Case A values” reproduces the sealed Case A hash a8d2490d…c14ac.";
+  const dep=s.depositWei!==null?s.depositWei.toString():"<invalid>";
+  $("payloads").textContent=[
+`1) DepositTribunal.open_case(case_id, landlord, tenant, deposit_wei, lease_rubric, handover_brief)`,
+JSON.stringify({case_id:s.caseId,landlord:s.landlord||"<landlord>",tenant:s.tenant||"<tenant>",deposit_wei:dep,lease_rubric:s.rubric,handover_brief:s.handover,snapshot_sha256_preview:hash},null,2),
+``,
+`2) DepositGate.fund_deposit(case_id)  — payable, value must equal the deposit exactly; caller must be the landlord`,
+JSON.stringify({case_id:s.caseId,value_wei:dep},null,2),
+``,
+`3) DepositTribunal.submit_evidence(case_id, "landlord", brief)`,
+JSON.stringify({case_id:s.caseId,side:"landlord",brief:s.landlordBrief},null,2),
+``,
+`4) DepositTribunal.submit_evidence(case_id, "tenant", brief)`,
+JSON.stringify({case_id:s.caseId,side:"tenant",brief:s.tenantBrief||"<tenant rebuttal>"},null,2),
+``,
+`5) DepositTribunal.adjudicate(case_id)  — operator only; validators judge each item`,
+JSON.stringify({case_id:s.caseId},null,2),
+``,
+`6) DepositTribunal.get_verdict(case_id)  — read the verdict_digest, then:`,
+`   DepositGate.release(case_id, verdict_digest)`,
+JSON.stringify({case_id:s.caseId,verdict_digest:"<from get_verdict after adjudication>"},null,2)
+  ].join("\n");
+}
+["f-case-id","f-landlord","f-tenant","f-deposit","f-rubric","f-handover","f-tenant-brief"].forEach(id=>$(id).addEventListener("input",refreshBuilder));
+$("add-item-btn").addEventListener("click",()=>{addItem("","","");refreshBuilder();});
+$("load-case-a-btn").addEventListener("click",()=>{
+  const a=caseById("depositdesk-a");if(!a)return;
+  $("f-case-id").value="depositdesk-a-copy";
+  $("f-landlord").value=a.landlord;$("f-tenant").value=a.tenant;
+  $("f-deposit").value=weiToGen(a.deposit_wei);
+  $("f-rubric").value=a.lease_rubric;$("f-handover").value=a.handover_brief;
+  $("f-tenant-brief").value=a.tenant_evidence;
+  itemsEl.innerHTML="";
+  addItem("repaint living-room wall","0.02","Move-out photo set P-114 shows black scuff marks across the living-room wall; painter invoice INV-778 total 20000000000000000 wei.");
+  addItem("deep cleaning","0.015","The unit needed deep cleaning at move-out.");
+  refreshBuilder();
 });
+$("download-json-btn").addEventListener("click",async()=>{
+  const s=builderState();
+  const payload={case_id:s.caseId,landlord:s.landlord,tenant:s.tenant,deposit_wei:s.depositWei!==null?s.depositWei.toString():null,lease_rubric:s.rubric,handover_brief:s.handover,snapshot_sha256_preview:await snapshotHash(s.rubric,s.handover),landlord_evidence_brief:s.landlordBrief,tenant_evidence_brief:s.tenantBrief,items:s.items.map(x=>({label:x.label,amount_wei:x.wei!==null?x.wei.toString():null,evidence_note:x.note})),contracts:{tribunal:TRIBUNAL,gate:GATE},validation_errors:s.errors};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(s.caseId||"deposit-case")+".json";a.click();URL.revokeObjectURL(a.href);
+});
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=$(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent="Copied ✓";setTimeout(()=>b.textContent=b.dataset.copy==="payloads"?"Copy payloads":"Copy commands",1600);}catch(e){b.textContent="Copy failed — select manually";}
+}));
+
+/* ---------- wallet (display + prefill only; never signs) ---------- */
+function setWallet(addr,chainId){
+  walletAddr=addr||"";
+  if(addr){
+    $("wallet-status").innerHTML=`Connected: <span class="wallet-addr">${esc(addr)}</span><br><span class="small">Chain ${esc(chainId||"?")}${String(chainId).toLowerCase()==="0xf22f"?" · Studionet ✓":" · switch to Studionet (61999) in Studio for writes"}. This page uses the address for reads and form prefill only.</span>`;
+    $("connect-btn").textContent="Wallet connected";
+    if(!$("f-landlord").value)$("f-landlord").value=addr;
+    refreshBuilder();
+  }else{
+    $("wallet-status").textContent="No wallet connected. Reads and Studio deep links work without one.";
+    $("connect-btn").textContent="Connect wallet";
+  }
+}
+$("connect-btn").addEventListener("click",async()=>{
+  if(!window.ethereum){$("wallet-status").textContent="No browser wallet detected. Install or unlock a compatible wallet, then reload — reads and Studio links still work without one.";return;}
+  try{
+    const accts=await window.ethereum.request({method:"eth_requestAccounts"});
+    const chain=await window.ethereum.request({method:"eth_chainId"});
+    setWallet(accts&&accts[0]?accts[0]:"",chain);
+  }catch(e){$("wallet-status").textContent="Wallet connection was not approved.";}
+});
+if(window.ethereum&&window.ethereum.on){window.ethereum.on("accountsChanged",a=>setWallet(a&&a[0]?a[0]:""));}
+
+/* ---------- live reads ---------- */
+function setDataPill(){
+  const pill=$("data-pill");
+  if(liveOk){pill.className="pill live";$("data-pill-text").textContent="live read · Studionet";}
+  else{pill.className="pill snap";$("data-pill-text").textContent="demo snapshot";}
+  $("data-note").textContent=liveOk?"Case, verdict and escrow state above was read live from the contracts (gen_call). Transaction history comes from the recorded demo trail.":("Live read unavailable ("+(liveNote||"RPC unreachable")+"); showing the bundled demo snapshot recorded from the same contracts. Values are labelled, never fabricated.");
+}
+async function liveCheck(){
+  const note=$("live-check-note");note.textContent="Reading contracts…";
+  try{
+    const [tp,ts,gp,gb,gs]=await Promise.all([
+      genRead(TRIBUNAL,"get_protocol_version",[]),readJson(TRIBUNAL,"get_stats",[]),
+      genRead(GATE,"get_protocol_version",[]),readJson(GATE,"get_bindings",[]),readJson(GATE,"get_stats",[])
+    ]);
+    $("pin-tribunal-proto").textContent=String(tp);
+    $("pin-tribunal-stats").textContent=ts?`${ts.cases_opened} opened · ${ts.verdicts_recorded} verdicts`:"—";
+    $("pin-gate-proto").textContent=String(gp);
+    $("pin-gate-binding").innerHTML=gb?addrLink(gb.tribunal):"—";
+    $("pin-gate-stats").textContent=gs?`${gs.deposits_funded} funded · ${gs.deposits_released} released`:"—";
+    liveOk=true;liveNote="";
+    note.textContent="Live read OK — protocols and counters read from Studionet just now.";
+  }catch(e){
+    liveOk=false;liveNote=String(e&&e.message?e.message:e).slice(0,120);
+    $("pin-tribunal-proto").textContent="live read failed";$("pin-gate-proto").textContent="live read failed";
+    note.textContent="Live read failed: "+liveNote+". Snapshot data remains shown and labelled.";
+  }
+  setDataPill();
+}
+$("live-check-btn").addEventListener("click",liveCheck);
+async function liveMerge(){
+  try{
+    for(const c of DB.cases){
+      const [lc,lv,le]=await Promise.all([
+        readJson(TRIBUNAL,"get_case",[c.case_id]),
+        readJson(TRIBUNAL,"get_verdict",[c.case_id]),
+        readJson(GATE,"get_escrow",[c.case_id])
+      ]);
+      if(lc)Object.assign(c,lc);
+      if(lv)c.verdict=lv;
+      if(le)c.escrow=le;
+    }
+    liveOk=true;liveNote="";renderAll();
+  }catch(e){liveOk=false;liveNote=String(e&&e.message?e.message:e).slice(0,120);}
+  setDataPill();
+}
+
+/* ---------- live lookup ---------- */
+$("lookup-btn").addEventListener("click",async()=>{
+  const id=$("lookup-id").value.trim();const box=$("lookup-result");
+  if(!id){box.innerHTML='<p class="error-text">Enter a case ID.</p>';return;}
+  box.innerHTML='<p class="small">Reading from Studionet…</p>';
+  try{
+    const [lc,lv,le]=await Promise.all([readJson(TRIBUNAL,"get_case",[id]),readJson(TRIBUNAL,"get_verdict",[id]),readJson(GATE,"get_escrow",[id])]);
+    if(!lc){box.innerHTML=`<p class="error-text">Live read: no case “${esc(id)}” on the tribunal.</p>`;return;}
+    box.innerHTML=`<p><span class="badge ok">LIVE READ</span></p>
+    <div class="kv"><span class="k">Status</span><span class="v">${esc(lc.status)} · deposit ${weiToGen(lc.deposit_wei)} GEN</span></div>
+    <div class="kv"><span class="k">Snapshot hash</span><span class="v mono">${esc(lc.snapshot_sha256)}</span></div>
+    <div class="kv"><span class="k">Verdict</span><span class="v">${lv?`deduction ${weiToGen(lv.total_deduction_wei)} GEN · refund ${weiToGen(lv.tenant_refund_wei)} GEN`:"none recorded"}</span></div>
+    <div class="kv"><span class="k">Escrow</span><span class="v">${le?`${esc(le.status)} · held ${weiToGen(le.held)} GEN · conserved ${le.conserved?"yes":"no"}`:"not funded"}</span></div>
+    <p class="small">Full record: <a href="${EXPLORER}/address/${TRIBUNAL}" target="_blank" rel="noopener">tribunal</a> · <a href="${EXPLORER}/address/${GATE}" target="_blank" rel="noopener">gate</a></p>`;
+  }catch(e){
+    const c=caseById(id);
+    if(c){box.innerHTML=`<p><span class="badge warn">DEMO SNAPSHOT</span> <span class="small">Live read failed (${esc(String(e.message||e).slice(0,100))}); showing the recorded snapshot for this case.</span></p>
+    <div class="kv"><span class="k">Status</span><span class="v">${esc(c.status)} · deposit ${weiToGen(c.deposit_wei)} GEN</span></div>
+    <div class="kv"><span class="k">Verdict</span><span class="v">deduction ${weiToGen(c.verdict.total_deduction_wei)} GEN · refund ${weiToGen(c.verdict.tenant_refund_wei)} GEN</span></div>
+    <div class="kv"><span class="k">Escrow</span><span class="v">${esc(c.escrow.status)} · held ${weiToGen(c.escrow.held)} GEN</span></div>`;}
+    else box.innerHTML=`<p class="error-text">Live read failed (${esc(String(e.message||e).slice(0,120))}) and “${esc(id)}” is not one of the snapshot cases (depositdesk-a, depositdesk-b).</p>`;
+  }
+});
+
+/* ---------- audit filters ---------- */
+$("audit-filters").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-filter]");if(!b)return;
+  document.querySelectorAll("#audit-filters button").forEach(x=>x.classList.toggle("active",x===b));
+  renderAudit(b.dataset.filter);
+});
+
+/* ---------- init ---------- */
+(async function init(){
+  route();
+  addItem("repaint living-room wall","0.02","Move-out photo set P-114 shows black scuff marks; painter invoice INV-778.");
+  addItem("deep cleaning","0.015","");
+  try{
+    const r=await fetch("data.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error("data.json HTTP "+r.status);
+    DB=await r.json();
+  }catch(e){
+    $("overview-filing").innerHTML='<p class="error-text">Demo snapshot failed to load: '+esc(e.message)+'</p>';
+    return;
+  }
+  renderAll();refreshBuilder();
+  await liveMerge();
+  liveCheck();
+})();
 </script>
 </body>
 </html>
