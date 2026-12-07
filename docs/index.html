@@ -92,9 +92,14 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 input[type=text],input[type=number],textarea,select{width:100%;background:#0a1730;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;font-family:inherit}
 textarea{min-height:84px;resize:vertical;line-height:1.5}
 textarea.mono,pre.mono{font-family:var(--mono);font-size:12px}
-pre{background:#0a1730;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:12px;line-height:1.6;color:#cfe2ff}
+pre{background:#0a1730;border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:12px;line-height:1.6;color:#cfe2ff}
 .item-row{display:grid;grid-template-columns:1.2fr .6fr 1.6fr auto;gap:8px;margin-bottom:8px}
 .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#view-new-case .card{padding:24px}
+#view-new-case .grid{gap:22px}
+#view-new-case label{margin-top:18px}
+#view-new-case .notice{margin:20px 0}
+#view-new-case .lede{margin-bottom:4px}
 .notice{border:1px solid #6b4a17;background:rgba(255,180,84,.07);border-radius:10px;padding:12px 14px;font-size:13px;color:#ffd9a3;line-height:1.55;margin:14px 0}
 .notice.blue{border-color:#24508f;background:rgba(87,184,255,.07);color:#cfe2ff}
 .error-text{color:var(--red);font-size:13px;margin-top:8px}
@@ -113,6 +118,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:v
   .grid.stats{grid-template-columns:1fr 1fr}
   .grid.two,.grid.three{grid-template-columns:1fr}
   .item-row{grid-template-columns:1fr}
+  #view-new-case .card{padding:18px}
   table{font-size:12px}
   th,td{padding:7px 6px}
   .hide-m{display:none}
@@ -219,9 +225,9 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:v
     <section class="view" id="view-new-case">
       <p class="eyebrow">Step 01 · Seal the lease rubric</p>
       <h2 class="sec">New deposit case</h2>
-      <p class="lede">Build a case exactly the way <code>DepositTribunal.open_case</code> seals it. The snapshot hash below is computed in your browser with the contract's own formula — SHA-256 over the canonical JSON of rubric + handover brief — so you can verify it against the sealed demo cases before anything is sent on-chain.</p>
+      <p class="lede">Build a case the way <code>DepositTribunal.open_case</code> seals it. The snapshot hash is computed in your browser with the contract's own formula, so you can check it against the sealed demo cases first.</p>
 
-      <div class="card" style="margin-top:16px">
+      <div class="card" style="margin-top:22px">
         <h3>Case builder</h3>
         <div class="grid two">
           <div>
@@ -265,9 +271,9 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:v
         <p class="error-text" id="builder-errors"></p>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card" style="margin-top:22px">
         <h3>Contract-call payloads</h3>
-        <p>These are the exact calls, in order. This page does not send them — run them from GenLayer Studio or the SDK with the landlord/operator wallet. Amounts inside the landlord brief are written in wei because the tribunal requires each claimed amount to appear verbatim in the landlord evidence.</p>
+        <p>The exact calls, in order. This page does not send them — run them from GenLayer Studio or the SDK. Amounts in the landlord brief are in wei, as the tribunal requires.</p>
         <pre class="mono" id="payloads">Fill the builder above…</pre>
         <div class="row-actions">
           <button class="btn secondary small" data-copy="payloads" type="button">Copy payloads</button>
@@ -280,10 +286,10 @@ cd DEPOSITDESK
 python3 -m unittest discover -s tests -v   # 43 tests
 python3 scripts/deploy_and_demo.py         # Studionet; reads key from ~/.local/share/open-math/muse-agent.key</pre>
         <div class="row-actions"><button class="btn secondary small" data-copy="run-commands" type="button">Copy commands</button></div>
-        <p class="small">The demo script replays the two sealed demo cases end-to-end. For your own case, send the payloads above against the pinned contracts (or your fresh deployment) in the same order: open_case → fund_deposit (exact deposit, payable) → submit_evidence ×2 → adjudicate → release with the verdict digest returned by get_verdict.</p>
+        <p class="small">The demo script replays both sealed cases end-to-end. For your own case, send the payloads in order: open_case → fund_deposit → submit_evidence ×2 → adjudicate → release.</p>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card" style="margin-top:22px">
         <h3>Live case lookup</h3>
         <p>Read any case straight from the contracts by ID — try <code>depositdesk-a</code> or <code>depositdesk-b</code>.</p>
         <div class="row-actions" style="margin-top:6px">
