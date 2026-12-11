@@ -1,0 +1,356 @@
+[
+ {
+  "label": "depositdesk-beta-c open_case",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "open_case",
+  "args": [
+   "depositdesk-beta-c",
+   "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+   "40000000000000000",
+   "Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a ",
+   "Move-in handover 2026-09-01: unit clean, walls freshly painted, window blinds intact in both bedrooms, kitchen counter u"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:47:55.361017+00:00",
+  "tx": "0x91d63ef11425526327762d47012386576fc6dc323ed7aace0a0b414bf0f8aeaf",
+  "receipt_excerpt": "{\"hash\": \"0x91d63ef11425526327762d47012386576fc6dc323ed7aace0a0b414bf0f8aeaf\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"open_case\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\\\",\\\"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\\\",40000000000000000,\\\"Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a repair invoice or dated photo evidence in the landlord evidence. Cleaning deductions require evidence that the unit was returned dirtier than the handover condition. Unpaid utility amounts are justified only with a final meter reading or utility bill in the evidence. Pre-existing defects recorded at move-in are never deductible.\\\",\\\"Move-in handover 2026-09-01: unit clean, walls freshly painted, window blinds intact in both bedrooms, kitchen counter unmarked. Photos H-201 to H-214 attached to the lease file.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975277, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsume",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:48:03.647128+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c fund_deposit",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "fund_deposit",
+  "args": [
+   "depositdesk-beta-c"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 40000000000000000,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:48:03.647708+00:00",
+  "tx": "0x8b8c8e7607771ac731d6385d08bf7399bfceece6a6426d441c43c8b51818cb67",
+  "receipt_excerpt": "{\"hash\": \"0x8b8c8e7607771ac731d6385d08bf7399bfceece6a6426d441c43c8b51818cb67\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"fund_deposit\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": \"40000000000000000\", \"valid_until\": 1796975286, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": \"40000000000000000\", \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"stora",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:48:16.325574+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c landlord evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-c",
+   "landlord",
+   "Deduction item 1: bedroom window blind replacement, amount 12000000000000000 wei. Move-out photo set P-301 shows the bed"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:48:16.326238+00:00",
+  "tx": "0x514bde2eebf1760c77f3c8c6a0bd80132fb1de2d49f38a134f5b08a362482bd6",
+  "receipt_excerpt": "{\"hash\": \"0x514bde2eebf1760c77f3c8c6a0bd80132fb1de2d49f38a134f5b08a362482bd6\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"submit_evidence\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"landlord\\\",\\\"Deduction item 1: bedroom window blind replacement, amount 12000000000000000 wei. Move-out photo set P-301 shows the bedroom blind slats bent and torn; repair invoice INV-902 total 12000000000000000 wei. Deduction item 2: full repaint for general wear, amount 18000000000000000 wei. The walls look tired after the tenancy and a repaint would refresh the unit.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975298, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depos",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:48:24.600779+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c tenant evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-c",
+   "tenant",
+   "The blind was damaged when a shelf fell during the tenancy; I accept the repair cost with invoice INV-902. The repaint c"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:48:24.601514+00:00",
+  "tx": "0x1b968a843e68d4c7a71d11323a60aa195fe26870765222747cda2ecd2488b88a",
+  "receipt_excerpt": "{\"hash\": \"0x1b968a843e68d4c7a71d11323a60aa195fe26870765222747cda2ecd2488b88a\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"submit_evidence\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"tenant\\\",\\\"The blind was damaged when a shelf fell during the tenancy; I accept the repair cost with invoice INV-902. The repaint claim is normal wear: the handover brief records freshly painted walls and my move-out photos T-118 show no marks beyond light scuffing from furniture.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975306, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": ",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:48:32.676324+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c release before verdict (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-c",
+   "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:48:32.676981+00:00",
+  "tx": "0x808f70cf98f3c01d31ac79fbf62743ec78852d035ab651311708be2021056546",
+  "receipt_excerpt": "{\"hash\": \"0x808f70cf98f3c01d31ac79fbf62743ec78852d035ab651311708be2021056546\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"0000000000000000000000000000000000000000000000000000000000000000\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975315, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:48:41.611645+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c adjudicate (operator)",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "adjudicate",
+  "args": [
+   "depositdesk-beta-c"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:48:41.612354+00:00",
+  "tx": "0xe900b3d2a617a541084b262055f3acbf4072d07a9e989670529b569d5576823a",
+  "receipt_excerpt": "{\"hash\": \"0xe900b3d2a617a541084b262055f3acbf4072d07a9e989670529b569d5576823a\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"adjudicate\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\"]}\"}, \"fee_value\": 400089600010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975335, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 400089600010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 400089600010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 100022400000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 400089600010352, \"message\": 0, \"overlay\": 1552, \"primary\": 400089600008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 400089600010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloade",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:49:08.809143+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c verdict",
+  "case_id": "depositdesk-beta-c",
+  "total_deduction_wei": 12000000000000000,
+  "tenant_refund_wei": 28000000000000000,
+  "items": [
+   {
+    "label": "bedroom window blind replacement",
+    "amount_wei": 12000000000000000,
+    "outcome": "JUSTIFIED"
+   },
+   {
+    "label": "full repaint for general wear",
+    "amount_wei": 18000000000000000,
+    "outcome": "UNJUSTIFIED"
+   }
+  ],
+  "verdict_digest": "7236337241df974a634f3720f23b4470a31251940cc39f7293113cc44625dab5",
+  "recorded_at": "2026-12-11T06:49:09.635890+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c release wrong digest (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-c",
+   "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:49:09.636601+00:00",
+  "tx": "0x1ed08084fc052a0f597feaa3996c52a29c9439b0393e5c5fa4ccd93e19bf5af5",
+  "receipt_excerpt": "{\"hash\": \"0x1ed08084fc052a0f597feaa3996c52a29c9439b0393e5c5fa4ccd93e19bf5af5\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975352, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:49:19.544346+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c release by tenant",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-c",
+   "7236337241df974a634f3720f23b4470a31251940cc39f7293113cc44625dab5"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:49:19.545205+00:00",
+  "tx": "0xc07e5c2c58c78d7b5a4d2933743aadd8a6a12462dc7df20b7f69a60c0df4635e",
+  "receipt_excerpt": "{\"hash\": \"0xc07e5c2c58c78d7b5a4d2933743aadd8a6a12462dc7df20b7f69a60c0df4635e\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"7236337241df974a634f3720f23b4470a31251940cc39f7293113cc44625dab5\\\"]}\"}, \"fee_value\": 916675200010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975362, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 916675200010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 300000000000000, \"primaryAmount\": 616675200010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 300000000000000, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 154168800000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 916675200010352, \"message\": 300000000000000, \"overlay\": 1552, \"primary\": 616675200008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 916675200010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\":",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:49:32.842185+00:00"
+ },
+ {
+  "label": "depositdesk-beta-c release replay (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-c",
+   "7236337241df974a634f3720f23b4470a31251940cc39f7293113cc44625dab5"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:49:32.843040+00:00",
+  "tx": "0x8dc06b9f691d722a932f480f78133615b3ff739d59ec3a9819a6ccb6e6f8efee",
+  "receipt_excerpt": "{\"hash\": \"0x8dc06b9f691d722a932f480f78133615b3ff739d59ec3a9819a6ccb6e6f8efee\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-c\\\",\\\"7236337241df974a634f3720f23b4470a31251940cc39f7293113cc44625dab5\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975374, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:49:41.208373+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d open_case",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "open_case",
+  "args": [
+   "depositdesk-beta-d",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+   "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+   "30000000000000000",
+   "Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a ",
+   "Move-in handover 2026-08-15: bedroom carpet has a light stain near the door recorded at move-in (photo H-077). Electrici"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:49:42.734731+00:00",
+  "tx": "0xb4194c037663658cd2e2f1c7355dd8818fe0a425e5f73dce0c6342322c364488",
+  "receipt_excerpt": "{\"hash\": \"0xb4194c037663658cd2e2f1c7355dd8818fe0a425e5f73dce0c6342322c364488\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"open_case\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\\\",\\\"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\\\",30000000000000000,\\\"Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a repair invoice or dated photo evidence in the landlord evidence. Cleaning deductions require evidence that the unit was returned dirtier than the handover condition. Unpaid utility amounts are justified only with a final meter reading or utility bill in the evidence. Pre-existing defects recorded at move-in are never deductible.\\\",\\\"Move-in handover 2026-08-15: bedroom carpet has a light stain near the door recorded at move-in (photo H-077). Electricity meter reading 48210 kWh. Kitchen and bathroom clean.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975384, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\":",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:49:54.665453+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d fund_deposit",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "fund_deposit",
+  "args": [
+   "depositdesk-beta-d"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 30000000000000000,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:49:54.666316+00:00",
+  "tx": "0x8c47cf6c10bda5d2dcbc5c2840debeb2971ff3633bbecb7cf899b1e70035d3d1",
+  "receipt_excerpt": "{\"hash\": \"0x8c47cf6c10bda5d2dcbc5c2840debeb2971ff3633bbecb7cf899b1e70035d3d1\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"fund_deposit\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": \"30000000000000000\", \"valid_until\": 1796975397, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": \"30000000000000000\", \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"stora",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:50:07.210523+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d landlord evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-d",
+   "landlord",
+   "Deduction item 1: unpaid electricity, amount 9000000000000000 wei. Final meter reading 49155 kWh at move-out; utility bi"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:50:07.220481+00:00",
+  "tx": "0x5dfd5a84289047efcd482537582f9560e69f3cb40cf122c3267c05e6c655d3e7",
+  "receipt_excerpt": "{\"hash\": \"0x5dfd5a84289047efcd482537582f9560e69f3cb40cf122c3267c05e6c655d3e7\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"submit_evidence\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"landlord\\\",\\\"Deduction item 1: unpaid electricity, amount 9000000000000000 wei. Final meter reading 49155 kWh at move-out; utility bill UB-4471 total 9000000000000000 wei for the final period. Deduction item 2: carpet stain removal, amount 8000000000000000 wei. Bedroom carpet has a light stain near the door.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975409, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:50:15.792859+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d tenant evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-d",
+   "tenant",
+   "The electricity bill UB-4471 is mine and unpaid; I accept that deduction. The carpet stain was recorded at move-in in ph"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:50:15.793798+00:00",
+  "tx": "0x5d3a711710164e64307990288dc31aac57db09eb5d80ada7b4138030f121cdb5",
+  "receipt_excerpt": "{\"hash\": \"0x5d3a711710164e64307990288dc31aac57db09eb5d80ada7b4138030f121cdb5\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"submit_evidence\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"tenant\\\",\\\"The electricity bill UB-4471 is mine and unpaid; I accept that deduction. The carpet stain was recorded at move-in in photo H-077 of the handover brief, so it cannot be charged to me.\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975417, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 3774",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:50:23.879976+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d release before verdict (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-d",
+   "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:50:23.880990+00:00",
+  "tx": "0x4fce1de5054f548213fe1fd48a2b65fab617f7f8565df2fa2c830ddd45661866",
+  "receipt_excerpt": "{\"hash\": \"0x4fce1de5054f548213fe1fd48a2b65fab617f7f8565df2fa2c830ddd45661866\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"0000000000000000000000000000000000000000000000000000000000000000\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975426, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:50:36.565984+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d adjudicate (operator)",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "adjudicate",
+  "args": [
+   "depositdesk-beta-d"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:50:36.566958+00:00",
+  "tx": "0x71126b7a61af484b2ded627e520282baa46ba86aafda61a32b699ff4d3247507",
+  "receipt_excerpt": "{\"hash\": \"0x71126b7a61af484b2ded627e520282baa46ba86aafda61a32b699ff4d3247507\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x61c56e72587512141b23068c638b76A249929369\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"adjudicate\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\"]}\"}, \"fee_value\": 393139200010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975448, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 393139200010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 393139200010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 98284800000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 393139200010352, \"message\": 0, \"overlay\": 1552, \"primary\": 393139200008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 393139200010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:51:02.292473+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d verdict",
+  "case_id": "depositdesk-beta-d",
+  "total_deduction_wei": 9000000000000000,
+  "tenant_refund_wei": 21000000000000000,
+  "items": [
+   {
+    "label": "Unpaid electricity",
+    "amount_wei": 9000000000000000,
+    "outcome": "JUSTIFIED"
+   },
+   {
+    "label": "Carpet stain removal",
+    "amount_wei": 8000000000000000,
+    "outcome": "UNJUSTIFIED"
+   }
+  ],
+  "verdict_digest": "b750a8b2ff20fa9d4efd0f2caaec3f0b58e02443e5e7bfce836c8bfdade916cc",
+  "recorded_at": "2026-12-11T06:51:03.012778+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d release wrong digest (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-d",
+   "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:51:03.013650+00:00",
+  "tx": "0x391376569f2229de97124f148d37c543bf81a5d8ea8351828a932195ae80447f",
+  "receipt_excerpt": "{\"hash\": \"0x391376569f2229de97124f148d37c543bf81a5d8ea8351828a932195ae80447f\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975465, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:51:11.517346+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d release by tenant",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-d",
+   "b750a8b2ff20fa9d4efd0f2caaec3f0b58e02443e5e7bfce836c8bfdade916cc"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-11T06:51:11.518345+00:00",
+  "tx": "0xbada94f071a56193773c5f72498f1cd99830a3d3d6023b01acce68533532efaa",
+  "receipt_excerpt": "{\"hash\": \"0xbada94f071a56193773c5f72498f1cd99830a3d3d6023b01acce68533532efaa\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"b750a8b2ff20fa9d4efd0f2caaec3f0b58e02443e5e7bfce836c8bfdade916cc\\\"]}\"}, \"fee_value\": 916675200010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975476, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 916675200010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 300000000000000, \"primaryAmount\": 616675200010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 300000000000000, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 154168800000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 916675200010352, \"message\": 300000000000000, \"overlay\": 1552, \"primary\": 616675200008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 916675200010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\":",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:51:22.360865+00:00"
+ },
+ {
+  "label": "depositdesk-beta-d release replay (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-d",
+   "b750a8b2ff20fa9d4efd0f2caaec3f0b58e02443e5e7bfce836c8bfdade916cc"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:51:22.361996+00:00",
+  "tx": "0xa745da3679acd7d179ecb15fcaafa523cb165b3980089c4797a933eec4c9f289",
+  "receipt_excerpt": "{\"hash\": \"0xa745da3679acd7d179ecb15fcaafa523cb165b3980089c4797a933eec4c9f289\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x461C366A47e84a9625D5360b44783db6b0718fCc\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"release\\\",\\\"args\\\":[\\\"depositdesk-beta-d\\\",\\\"b750a8b2ff20fa9d4efd0f2caaec3f0b58e02443e5e7bfce836c8bfdade916cc\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975484, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_g",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:51:30.230633+00:00"
+ }
+]
