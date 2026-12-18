@@ -763,5 +763,435 @@
   },
   "result_name": "MAJORITY_AGREE",
   "execution_error": true
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g open_case",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "open_case",
+  "args": [
+   "depositdesk-beta-g",
+   "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+   "50000000000000000",
+   "Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a repair invoice or dated photo evidence i",
+   "Move-in handover 2026-09-01: oven door handle intact (photo H-501), walls freshly painted, unit professionally cleaned, all appliances working. Photos H-501 to "
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:43:42.426590+00:00",
+  "tx": "0xccd504972c608ca09fd94c4364933d09fb2fd54e40de0b35e31a6a06b0bfef0b",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:43:54.037321+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g fund_deposit",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "fund_deposit",
+  "args": [
+   "depositdesk-beta-g"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 50000000000000000,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:43:54.038428+00:00",
+  "tx": "0x07e1e4cb8ed69293efabbee56871f2a86abbdea86c5f97130326f5b5d1a7196d",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:44:06.256628+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g landlord evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-g",
+   "landlord",
+   "Deduction item 1: oven door handle replacement, amount 14000000000000000 wei. Move-out photo P-701 shows the handle snapped off, it was intact at handover in ph"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:44:06.258414+00:00",
+  "tx": "0x427f57fb15b2c4740632234b436fc074b43993108853670ad4e3e1ba16eea990",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:44:19.072321+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g tenant evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-g",
+   "tenant",
+   "The oven handle snapped during normal use and I accept invoice INV-2041 with photo P-701. The hallway scuffs are light marks from everyday living over a long te"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:44:19.073507+00:00",
+  "tx": "0x31889b3a80455633a9f3320e69e55a59569324a714ae2d30b1c44478381a786a",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:44:30.743071+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g release before verdict (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-g",
+   "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:44:30.744439+00:00",
+  "tx": "0x01419fdb241d7c10eff7571724cf36e369b1f3cdbcc4d6c014b036434cb28689",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:44:48.312970+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g adjudicate (operator)",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "adjudicate",
+  "args": [
+   "depositdesk-beta-g"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:44:48.320485+00:00",
+  "tx": "0xff25faabd9f3f7812dc43f3b4e61b787d3ca401265ae75cd8eedf0b3bcf18e56",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:45:34.840798+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g verdict",
+  "recorded_at": "2026-12-18T02:45:35.937752+00:00",
+  "case_id": "depositdesk-beta-g",
+  "deposit_wei": 50000000000000000,
+  "total_deduction_wei": 14000000000000000,
+  "tenant_refund_wei": 36000000000000000,
+  "items": [
+   {
+    "label": "oven door handle replacement",
+    "amount_wei": 14000000000000000,
+    "outcome": "JUSTIFIED"
+   },
+   {
+    "label": "repainting scuff marks",
+    "amount_wei": 7000000000000000,
+    "outcome": "UNJUSTIFIED"
+   }
+  ],
+  "verdict_digest": "6cf212951ef962db1ca63fd0c0e3aea6c55cb4cac8e6a3489bb0e0d60a1d6b73"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g release wrong digest (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-g",
+   "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:45:35.941165+00:00",
+  "tx": "0xfd9738005263d032a402fdec92ab971501d4d1a806b3258a2da147ea30491cbd",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:45:48.418704+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g release by tenant",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-g",
+   "6cf212951ef962db1ca63fd0c0e3aea6c55cb4cac8e6a3489bb0e0d60a1d6b73"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:45:48.420441+00:00",
+  "tx": "0x76e50627c83ab794920c02a1fa4d67b221c276f9d0ed295b5884571c87f067c7",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:46:03.043908+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-g release replay (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-g",
+   "6cf212951ef962db1ca63fd0c0e3aea6c55cb4cac8e6a3489bb0e0d60a1d6b73"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:46:03.045537+00:00",
+  "tx": "0xce54cb92edad5219f18577fb150a55bbd9762d2761e2b5c71d8fc655575d3fa6",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:46:14.769789+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h open_case",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "open_case",
+  "args": [
+   "depositdesk-beta-h",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+   "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+   "25000000000000000",
+   "Deposit deductions are justified only for damage beyond normal wear documented in the handover brief and supported by a repair invoice or dated photo evidence i",
+   "Move-in handover 2026-10-15: water meter reading 001240 (photo H-601), unit cleaned to the standard in photos H-602 to H-608, no damage recorded."
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:46:17.963348+00:00",
+  "tx": "0x4f7a1366c282b155cb6940f6cfa281fc488e0d0da8d19fda29457d50ff34356d",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:46:29.908540+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h fund_deposit",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "fund_deposit",
+  "args": [
+   "depositdesk-beta-h"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 25000000000000000,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:46:29.910103+00:00",
+  "tx": "0x7753049af5103ecf466bbd013b459facb7db79397384b446dca6dcf02d192e35",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:46:43.576082+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h landlord evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-h",
+   "landlord",
+   "Deduction item 1: unpaid water charges, amount 6000000000000000 wei. Final meter reading 001318 in photo P-801 and utility bill UB-9912 total 6000000000000000 w"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:46:43.581461+00:00",
+  "tx": "0xac83b96513f4c5091d74b07ee48648c0fb13720fc90c2a81d7fbd908f979ab25",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:46:55.625619+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h tenant evidence",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "submit_evidence",
+  "args": [
+   "depositdesk-beta-h",
+   "tenant",
+   "I accept the final water bill UB-9912 with meter photo P-801. I returned the unit cleaned to the handover standard; my dated move-out photos T-410 to T-416 matc"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:46:55.663495+00:00",
+  "tx": "0x5c04f3a49a646090d922f7a484d9815810d35ec915d07e1da814bf70313240b3",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:47:07.621683+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h release before verdict (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-h",
+   "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:47:07.625793+00:00",
+  "tx": "0xe106cb3bbd1ff8888689f356c803022757520b085e480b69b5aff3de0874f533",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:47:20.386329+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h adjudicate (operator)",
+  "contract": "0x61c56e72587512141b23068c638b76A249929369",
+  "function": "adjudicate",
+  "args": [
+   "depositdesk-beta-h"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:47:20.388064+00:00",
+  "tx": "0x9aed78cb79fca643c4bec75881c1f749db918d4234fc73815247fc9a24d3e815",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:47:53.781972+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h verdict",
+  "recorded_at": "2026-12-18T02:47:54.880506+00:00",
+  "case_id": "depositdesk-beta-h",
+  "deposit_wei": 25000000000000000,
+  "total_deduction_wei": 6000000000000000,
+  "tenant_refund_wei": 19000000000000000,
+  "items": [
+   {
+    "label": "unpaid water charges",
+    "amount_wei": 6000000000000000,
+    "outcome": "JUSTIFIED"
+   },
+   {
+    "label": "professional cleaning",
+    "amount_wei": 8000000000000000,
+    "outcome": "UNJUSTIFIED"
+   }
+  ],
+  "verdict_digest": "494262b0e6df21edddf0e0bf30af7c59d5d02c2a740d79f86db7547e1bd35001"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h release wrong digest (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-h",
+   "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:47:54.882018+00:00",
+  "tx": "0xf4692ae3303bad252fe42e60d23812195376d4df736ed48c488c1c52ed2c8206",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:48:07.705226+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h release by tenant",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-h",
+   "494262b0e6df21edddf0e0bf30af7c59d5d02c2a740d79f86db7547e1bd35001"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-18T02:48:07.707017+00:00",
+  "tx": "0xe8a7bff10b3ab7c61d9cd1018d2e365f3eb4f784b13458896cb35259ad83a8c6",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:48:21.267426+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "SUCCESS",
+  "tx_execution_result_name": "FINISHED_WITH_RETURN",
+  "consensus_result": "MAJORITY_AGREE"
+ },
+ {
+  "project": "DEPOSITDESK",
+  "label": "depositdesk-beta-h release replay (expect rejection)",
+  "contract": "0x461C366A47e84a9625D5360b44783db6b0718fCc",
+  "function": "release",
+  "args": [
+   "depositdesk-beta-h",
+   "494262b0e6df21edddf0e0bf30af7c59d5d02c2a740d79f86db7547e1bd35001"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-18T02:48:21.269348+00:00",
+  "tx": "0x5c385c5a4daf65741f4ad522c7b08ddaa996ed3f8025244df162b4da13f6a179",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-18T02:48:33.422877+00:00",
+  "explorer_status": "FINALIZED",
+  "execution_result": "ERROR",
+  "tx_execution_result_name": "FINISHED_WITH_ERROR",
+  "consensus_result": "MAJORITY_AGREE"
  }
 ]
